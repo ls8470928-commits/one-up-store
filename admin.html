@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One Up Admin</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="admin.css"></head>
+<body>
+<div id="loginView" class="login"><div class="login-card"><img src="assets/logo.png" alt="One Up"><span class="eyebrow">ADMIN PANEL</span><h1>Welcome back</h1><p>Sign in to manage products and orders.</p>
+<form id="loginForm"><label>Email<input id="email" type="email" required placeholder="admin@email.com"></label><label>Password<input id="password" type="password" required placeholder="••••••••"></label><button class="btn primary">Sign in</button></form><div id="loginMsg" class="msg"></div><a href="index.html" class="back">← Back to store</a></div></div>
+<div id="appView" class="hidden"><header class="admin-header"><div class="container admin-nav"><a href="index.html"><img src="assets/logo.png" alt="One Up"></a><div><span id="adminEmail"></span><button id="logout" class="btn outline">Logout</button></div></div></header>
+<main class="container main">
+<div class="page-title"><div><span class="eyebrow">ONE UP ADMIN</span><h1>Dashboard</h1></div><button id="newProduct" class="btn primary">＋ Add Product</button></div>
+<div class="stats"><div class="stat"><small>Products</small><strong id="statProducts">0</strong></div><div class="stat"><small>Pending Orders</small><strong id="statPending">0</strong></div><div class="stat"><small>Total Orders</small><strong id="statOrders">0</strong></div></div>
+<div class="tabs"><button class="tab active" data-tab="products">Products</button><button class="tab" data-tab="orders">Orders</button></div>
+<section id="productsTab"><div class="table-wrap"><table><thead><tr><th>Image</th><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th>Action</th></tr></thead><tbody id="productsTable"></tbody></table></div></section>
+<section id="ordersTab" class="hidden"><div class="filters"><select id="statusFilter"><option value="all">All orders</option><option value="pending">Pending</option><option value="confirmed">Confirmed</option><option value="processing">Processing</option><option value="delivered">Delivered</option><option value="cancelled">Cancelled</option></select><button id="refreshOrders" class="btn outline">↻ Refresh</button></div><div class="table-wrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Product</th><th>Total</th><th>Date</th><th>Status</th><th>Action</th></tr></thead><tbody id="ordersTable"></tbody></table></div></section>
+</main></div>
+<div id="productModal" class="modal hidden"><div class="modal-box"><button class="close" id="closeProduct">×</button><span class="eyebrow">PRODUCT MANAGER</span><h2 id="modalTitle">Add Product</h2>
+<form id="productForm"><input type="hidden" id="productId">
+<label>Product name<input id="name" required placeholder="Premium T-Shirt"></label><div class="two"><label>Category<select id="category"><option>T-Shirt</option><option>Shirt</option><option>Pant</option><option>Shoes</option><option>Other</option></select></label><label>Price (৳)<input id="price" type="number" min="0" required></label></div>
+<div class="two"><label>Stock<input id="stock" type="number" min="0" value="0" required></label><label>Image upload<input id="image" type="file" accept="image/*"></label></div>
+<label>Description<textarea id="description" rows="3" placeholder="Size, color, fabric, etc."></textarea></label><div id="imagePreview" class="preview"></div>
+<button class="btn primary" type="submit">Save Product</button></form></div></div>
+<div id="orderModal" class="modal hidden"><div class="modal-box"><button class="close" id="closeOrder">×</button><span class="eyebrow">ORDER DETAILS</span><h2 id="orderHeading">Order</h2><div id="orderDetails"></div></div></div>
+<div id="toast" class="toast hidden"></div>
+<script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="admin.js"></script>
+</body></html>
